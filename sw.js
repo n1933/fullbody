@@ -1,4 +1,25 @@
-const C='fullbody-v3';
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icon.png'])).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))))});
+const cacheName='fullbody-v5'
+const shell=['./','index.html','manifest.json','icon.png']
+self.addEventListener('install',event=>{
+ event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))
+})
+self.addEventListener('activate',event=>{
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^fullbody-v[1-4]$/.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
+})
+self.addEventListener('fetch',event=>{
+ const req=event.request
+ if(req.method!=='GET'||!req.url.startsWith(self.registration.scope))return
+ event.respondWith((async()=>{
+  const cache=await caches.open(cacheName)
+  try{
+   const res=await fetch(req)
+   if(res.ok){
+    if(shell.some(path=>new URL(path,self.registration.scope).href===req.url))await cache.put(req,res.clone()).catch(()=>{})
+    return res
+   }
+   return (await cache.match(req,{ignoreSearch:true}))||res
+  }catch{
+   return (await cache.match(req,{ignoreSearch:true}))||(req.mode==='navigate'?await cache.match('index.html'):Response.error())
+  }
+ })())
+})
