@@ -52,7 +52,7 @@ summary{font-weight:800;cursor:pointer}
 input{width:100%;min-width:0}
 .btns>*{min-height:38px}
 .chip.on{background:#d4b07218}
-#mode{font-size:16px}
+#advice{display:block;text-align:left;padding:10px 0;margin:0 0 12px}#editor .chip.on{color:var(--bg);background:var(--ac)}button:disabled{opacity:.45}
 #progress{margin-top:16px}
 .h{overflow-wrap:anywhere}
 svg{display:block;width:100%;margin:12px auto}
@@ -130,17 +130,18 @@ dialog::backdrop{background:#000a}
 <div class="btns"><button class="chip" data-time="90">1:30</button><button class="chip" data-time="120">2:00</button><button class="chip" data-time="150">2:30</button><button class="chip" data-time="180">3:00</button></div><div class="btns"><button id="extend" class="chip">+30 с</button><button class="chip on" id="stop">Завершить</button></div></aside>
 <section id="progress" hidden></section><section id="work">
 <div id="bkbar" class="bk" hidden><span id="bktx"></span><div class="btns"><button class="chip on" id="bknow">Сохранить копию</button><button class="chip" id="bklater">Позже</button></div></div>
-<div class="tabs" id="tabs"></div><div id="hero"><svg viewBox="0 0 220 185" stroke="#c3fc61" stroke-width=".8" opacity=".58" fill="none"><path d="M 38 -20 C 177 18 -60 100 152 184" /><path d="M 41 -20 C 179 20 -54 102 156 184" /><path d="M 44 -20 C 181 22 -48 104 160 184" /><path d="M 47 -20 C 183 24 -42 106 164 184" /><path d="M 50 -20 C 185 26 -36 108 168 184" /><path d="M 53 -20 C 187 28 -30 110 172 184" /><path d="M 56 -20 C 189 30 -24 112 176 184" /><path d="M 59 -20 C 191 32 -18 114 180 184" /><path d="M 62 -20 C 193 34 -12 116 184 184" /><path d="M 65 -20 C 195 36 -6 118 188 184" /><path d="M 68 -20 C 197 38 0 120 192 184" /><path d="M 71 -20 C 199 40 6 122 196 184" /><path d="M 74 -20 C 201 42 12 124 200 184" /><path d="M 77 -20 C 203 44 18 126 204 184" /><path d="M 80 -20 C 205 46 24 128 208 184" /><path d="M 83 -20 C 207 48 30 130 212 184" /><path d="M 86 -20 C 209 50 36 132 216 184" /><path d="M 89 -20 C 211 52 42 134 220 184" /><path d="M 92 -20 C 213 54 48 136 224 184" /><path d="M 95 -20 C 215 56 54 138 228 184" /><path d="M 98 -20 C 217 58 60 140 232 184" /><path d="M 101 -20 C 219 60 66 142 236 184" /><path d="M 104 -20 C 221 62 72 144 240 184" /><path d="M 107 -20 C 223 64 78 146 244 184" /><path d="M 110 -20 C 225 66 84 148 248 184" /><path d="M 113 -20 C 227 68 90 150 252 184" /><path d="M 116 -20 C 229 70 96 152 256 184" /><path d="M 119 -20 C 231 72 102 154 260 184" /><path d="M 122 -20 C 233 74 108 156 264 184" /><path d="M 125 -20 C 235 76 114 158 268 184" /><path d="M 128 -20 C 237 78 120 160 272 184" /><path d="M 131 -20 C 239 80 126 162 276 184" /></svg><div id="info"></div><h1 id="title"></h1><p class="sub" id="sub"></p><div id="done"></div><div id="rail"></div></div><div id="goal"></div><p id="advice" class="up"></p>
+<div class="tabs" id="tabs"></div><div id="hero"><svg viewBox="0 0 220 185" stroke="#c3fc61" stroke-width=".8" opacity=".58" fill="none"><path d="M 38 -20 C 177 18 -60 100 152 184" /><path d="M 41 -20 C 179 20 -54 102 156 184" /><path d="M 44 -20 C 181 22 -48 104 160 184" /><path d="M 47 -20 C 183 24 -42 106 164 184" /><path d="M 50 -20 C 185 26 -36 108 168 184" /><path d="M 53 -20 C 187 28 -30 110 172 184" /><path d="M 56 -20 C 189 30 -24 112 176 184" /><path d="M 59 -20 C 191 32 -18 114 180 184" /><path d="M 62 -20 C 193 34 -12 116 184 184" /><path d="M 65 -20 C 195 36 -6 118 188 184" /><path d="M 68 -20 C 197 38 0 120 192 184" /><path d="M 71 -20 C 199 40 6 122 196 184" /><path d="M 74 -20 C 201 42 12 124 200 184" /><path d="M 77 -20 C 203 44 18 126 204 184" /><path d="M 80 -20 C 205 46 24 128 208 184" /><path d="M 83 -20 C 207 48 30 130 212 184" /><path d="M 86 -20 C 209 50 36 132 216 184" /><path d="M 89 -20 C 211 52 42 134 220 184" /><path d="M 92 -20 C 213 54 48 136 224 184" /><path d="M 95 -20 C 215 56 54 138 228 184" /><path d="M 98 -20 C 217 58 60 140 232 184" /><path d="M 101 -20 C 219 60 66 142 236 184" /><path d="M 104 -20 C 221 62 72 144 240 184" /><path d="M 107 -20 C 223 64 78 146 244 184" /><path d="M 110 -20 C 225 66 84 148 248 184" /><path d="M 113 -20 C 227 68 90 150 252 184" /><path d="M 116 -20 C 229 70 96 152 256 184" /><path d="M 119 -20 C 231 72 102 154 260 184" /><path d="M 122 -20 C 233 74 108 156 264 184" /><path d="M 125 -20 C 235 76 114 158 268 184" /><path d="M 128 -20 C 237 78 120 160 272 184" /><path d="M 131 -20 C 239 80 126 162 276 184" /></svg><div id="info"></div><h1 id="title"></h1><p class="sub" id="sub"></p><div id="done"></div><div id="rail"></div></div><div id="goal"></div><button id="advice" class="up" hidden></button>
 <div id="list"></div>
 <button class="save" id="save">Сохранить тренировку</button>
-<button class="chip" id="clear">Очистить черновик дня</button></section><section id="journal" hidden><h1>Журнал</h1><div id="hist"></div></section>
-<section id="settings" hidden><h1>Настройки</h1><article class="ex"><div class="m">Программа и объём</div><div class="btns"><button class="chip" id="mode"></button><button class="chip" id="wk"></button></div><p class="tip">В режиме «Набор» начни с двух подходов. При переходе на полный объём сохрани рабочие веса.</p></article><p class="tip">Отмечай только рабочие подходы. После ввода повторов коснись галочки для запуска отдыха. Длительность меняется вверху экрана.</p>
+<button class="chip" id="clear">Очистить черновик дня</button></section><section id="journal" hidden><h1>Журнал</h1><div id="archive"></div><div id="hist"></div></section>
+<section id="settings" hidden><h1>Настройки</h1><article class="ex"><div class="m">Набор · объём за неделю</div><div class="btns"><button class="chip" id="wk"></button></div><p class="tip">При переходе на полный объём сохрани рабочие веса. День Г не входит в расчёт.</p></article>
+<article class="ex"><div class="m">Восстановление</div><h2 id="status"></h2><p id="report"></p><button id="check" class="save">Ответить на 3 вопроса</button><details><summary>Как проходит проверка</summary><p class="tip">Через 14 дней с первой тренировки на текущем объёме. За 21 день нужно закрыть каждый основной день дважды, выполнив все подходы. Засчитывается одно занятие за дату.</p><p class="tip">В последнем цикле проверяем нижнюю границу повторов. Сравниваем одинаковые упражнения в те же дни при тех же весах. Потеря двух и более повторов за упражнение в двух упражнениях — повод отложить прибавку. Самочувствие оцениваешь ты. Повторная проверка через 7 дней. Объём меняется вручную.</p></details><div id="previous"></div></article><p class="tip">Отмечай только рабочие подходы. После ввода повторов коснись галочки для запуска отдыха. Длительность меняется вверху экрана.</p>
 <details><summary>Данные и резервная копия</summary>
 <p class="sub" style="margin-top:8px">Копия переносит веса, замены упражнений и историю на другое устройство.</p>
 <div class="btns"><button class="chip" id="bk">Сохранить копию</button><button class="chip" id="rs">Загрузить копию</button><button class="chip" id="csv">Скачать лог (CSV)</button></div>
 <p class="tip">CSV из старого дневника добавится к истории без изменения плана. Проверяй единицы веса перед сравнением.</p><button class="chip" id="addcsv">Добавить CSV</button><input type="file" id="log" accept=".csv,text/csv" hidden>
 <input type="file" id="imp" accept=".json,application/json" hidden>
-</details><p class="tip">PRIME · 5.0 · Данные на устройстве</p></section>
+</details><p class="tip">PRIME · 5.1 · Данные на устройстве</p></section>
 </div>
 <div id="toast" role="status"></div>
 <script>
@@ -215,11 +216,6 @@ bi:['Бицепс',8,12,['curl','supin','hamcurl','scott','cbcurl']],
 tri:['Трицепс',10,15,['push','oh','french','dips']],
 core:['Пресс',12,20,['abs','legr','cabcr','plank']]};
 // дни: [слот, подходов, упражнение по умолчанию, мин?, макс?]
-const D={
-A:['Спина, грудь, ноги, плечи',[['wide',4,'lat'],['upch',3,'smith',6,10],['quad',3,'hack'],['thick',3,'row'],['side',3,'raise'],['ham',2,'curlleg',10,12]]],
-B:['Спина, плечи, задняя поверхность бедра',[['wide',3,'pull',6,10],['press',3,'dbpress'],['ham',3,'rdl',8,10],['chest',3,'hammer'],['wide',2,'pullover',12,15],['calves',3,'calf']]],
-C:['Спина, грудь, ноги, дельты',[['thick',3,'tbar'],['upch',3,'incdb'],['quad',3,'legpress',10,15],['wide',3,'latc',10,12],['side',3,'raise'],['rear',3,'revfly'],['core',3,'abs']]],
-G:['Плечи и руки (по желанию)',[['side',4,'raise'],['rear',3,'revfly'],['bi',3,'curl'],['tri',3,'push'],['bi',2,'hamcurl',10,15],['tri',2,'oh']]]};
 const NM={A:'А',B:'Б',C:'В',G:'Г'};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -231,11 +227,13 @@ const P={
  G:['Восстановление · лёгкая прогулка или растяжка, икры по желанию',[['calves',2,'calf']]]
 };
 const day=86400000, fmt=n=>String(n).replace('.',','), date=t=>new Date(t).toLocaleDateString('sv-SE')
-const fresh=()=>({w:{},sel:{},custom:{},steps:{},body:{},week1:true,plan:true})
+const fresh=()=>({w:{},sel:{},custom:{},steps:{},body:{},week1:true})
 const old=L.get('fb_state'),stored=L.get('fb_v4')
 let st,hist,draft,cur=({1:'A',3:'B',5:'C',6:'G'})[new Date().getDay()]||'A',metric='',page=30
 function load(data){
- st=Object.assign(fresh(),{plan:false},data.st)
+ st=Object.assign(fresh(),data.st)
+ if(data.st.plan!==true&&!data.st.singlePlan&&!Object.keys(data.draft||{}).some(k=>k.startsWith("p")))st.week1=true
+ st.singlePlan=true;delete st.plan
  hist=data.hist;draft=data.draft||{}
  metric=''
 }
@@ -253,7 +251,7 @@ async function backup(){
  catch(e){if(e.name==='AbortError')return;download(name,data,file.type)}
  st.lastBk=Date.now();persist();render()
 }
-const plan=()=>st.plan?P:D, key=()=> (st.plan?'p':'')+cur
+const key=()=> 'p'+cur
 function nameOf(id){return X[id]?.[0]||Object.values(st.custom).flat().find(x=>x.id===id)?.n||id}
 const initial={smith:30,hack:50,lat:30,row:25,hammer:30,incdb:12,raise:4,legpress:70,curlleg:35,curl:12.5,push:12.5,oh:10,pull:0,dips:0,hyper:0}
 const setsOf=i=>i.sets||i.reps.map(r=>({w:i.w,r}))
@@ -261,26 +259,26 @@ const records=id=>hist.flatMap(h=>h.items.filter(i=>i.id===id).map(i=>({ts:h.ts,
 const line=sets=>esc(sets.map(s=>(s.w==null?'':fmt(s.w)+'×')+s.r).join(' · '))
 const number=v=>v==null||String(v).trim()===''?null:Number(String(v).replace(',','.'))
 function entries(){
- return plan()[cur][1].map(([slot,n,def,min,max],i)=>{
+ return P[cur][1].map(([slot,n,def,min,max],i)=>{
  const pool=S[slot][3].concat((st.custom[slot]||[]).map(x=>x.id))
  const id=st.sel[key()+i]||def, code=i+'_'+id, d=draft[key()]?.[code]||{}
  const count=st.week1?Math.min(n,2):n, lo=min||S[slot][1],hi=max||S[slot][2]
- const weight=st.w[id]??(st.plan?initial[id]:X[id]?.[1])??null
+ const weight=st.w[id]??initial[id]??null
  const step=st.steps[id]??X[id]?.[2]??2.5
  const rows=Array.from({length:count},(_,j)=>({r:Array.isArray(d)?d[j]:d.rows?.[j]?.r,w:d.rows?.[j]?.w??weight}))
  return {id,i,code,slot,pool,count,lo,hi,weight,step,rows,rir:d.rir??''}
  })
 }
 function render(){
- $('mode').textContent=st.plan?'Набор ⇄':'Исходный ⇄'
- $('wk').textContent=st.week1?'По 2 подхода':'Полный объём'
+ drawReview();archived()
+ $('wk').textContent=st.week1?'По 2 подхода · 38 в неделю':'Полный объём · 45 в неделю'
  $('wk').classList.toggle('on',st.week1)
- $('tabs').innerHTML=Object.keys(D).map(k=>`<button class="tab${k===cur?' on':''}" data-day="${k}">День ${NM[k]}</button>`).join('')
+ $('tabs').innerHTML=Object.keys(P).map(k=>`<button class="tab${k===cur?' on':''}" data-day="${k}">День ${NM[k]}</button>`).join('')
  $('bkbar').hidden=!hist.length||Date.now()-(st.lastBk||0)<7*day||Date.now()<st.snooze
  $('bktx').textContent='Сохрани резервную копию журнала'
  $('title').textContent='День '+NM[cur]
- $('sub').textContent=plan()[cur][0]
- $('goal').textContent=(st.week1?'По 2 подхода':'Полный объём')+' · '+(st.week1?'2–3':'1–2')+' повтора в запасе'
+ $('sub').textContent=P[cur][0]
+ $('goal').textContent=(st.week1?'По 2 подхода · 38 в неделю':'Полный объём · 45 в неделю')+' · '+(st.week1?'2–3':'1–2')+' повтора в запасе'
  $('list').innerHTML=entries().map(({id,i,slot,pool,count,lo,hi,weight,step,rows,rir})=>{
  const prev=records(id)[0]
  return `<article class="ex"><div class="m">${S[slot][0]} · ${count} × ${lo}–${hi}${id==='plank'?' с':''}</div>
@@ -378,14 +376,10 @@ document.addEventListener('change',({target:t})=>{
 })
 $('training').onclick=()=>show(false)
 $('stats').onclick=()=>show(true)
-$('mode').onclick=()=>{
- if(!confirm('Переключить план на «'+(st.plan?'Исходный':'Набор')+'»? История и веса общие, черновики раздельные.'))return
- st.plan=!st.plan;persist();show(false)
-}
 $('wk').onclick=()=>{
- const busy=Object.keys(draft).filter(k=>Object.values(draft[k]).some(d=>(Array.isArray(d)?d:d.rows.map(s=>s?.r)).some(Boolean)))
- if(busy.length)return toast('Сохрани или очисти черновики · '+busy.map(k=>(k.startsWith('p')?'Набор ':'Исходный ')+NM[k.slice(-1)]).join(', '))
- if(confirm(st.week1?'Перейти на полный объём? Сохрани текущие веса при добавлении подходов.':'Перейти на два рабочих подхода?')){st.week1=!st.week1;persist();render()}
+ const busy=Object.keys(draft).filter(k=>k.startsWith("p")&&Object.values(draft[k]).some(d=>(Array.isArray(d)?d:d.rows.map(s=>s?.r)).some(Boolean)))
+ if(busy.length)return toast('Сохрани или очисти черновики · '+busy.map(k=>NM[k.slice(-1)]).join(', '))
+ if(confirm(st.week1?'Перейти на полный объём? Сохрани текущие веса при добавлении подходов.':'Перейти на два рабочих подхода?')){st.week1=!st.week1;st.phaseStart=Date.now();persist();render()}
 }
 $('clear').onclick=()=>{if(confirm('Очистить черновик этого дня?')){delete draft[key()];persist();render()}}
 $('save').onclick=()=>{
@@ -401,7 +395,7 @@ $('save').onclick=()=>{
  if(i.next!=null)st.w[i.id]=i.next
  else if(w!=null&&i.sets.every(s=>s.w===w))st.w[i.id]=w
  }
- hist.unshift({ts:Date.now(),day:cur,items,plan:st.plan});delete draft[key()]
+ hist.unshift({ts:Date.now(),day:cur,items,plan:true});delete draft[key()]
  startRest(0);const ok=persist();render();scrollTo(0,0);if(ok)toast('Сохранено · '+items.length+' упр.')
 }
 function graph(values){
@@ -585,13 +579,100 @@ function editLog(index){
 function summary(){
  const all=entries(),rows=all.flatMap(e=>e.rows)
  const done=rows.filter(s=>Number.isInteger(number(s.r))&&number(s.r)>0).length
- const sessions=hist.filter(h=>h.plan===st.plan&&['A','B','C'].includes(h.day))
+ const sessions=hist.filter(h=>h.plan===true&&['A','B','C'].includes(h.day))
  const week=sessions.length?Math.max(1,1+Math.floor((Date.now()-sessions.at(-1).ts)/(7*day))):1
- $('info').textContent=(st.plan?'Набор':'Исходный')+'  /  Неделя '+week
+ $('info').textContent='Набор'+'  /  Неделя '+week
  $('done').innerHTML='<span>'+all.length+' упр.</span><span>'+done+' из '+rows.length+' подходов</span>'
  $('rail').innerHTML=rows.map((s,i)=>'<i class="'+(i<done?'filled':'')+'"></i>').join('')
- const low=all.filter(e=>records(e.id).slice(0,2).filter(r=>r.sets.length===e.count&&r.sets.every(s=>s.w===e.weight)&&r.sets.some(s=>s.r<e.lo)).length===2)
- $('advice').textContent=!st.plan?'Текущий план — исходный. Для нового цикла выбери «Набор» в настройках.':low.length>=2?'В нескольких упражнениях дважды не достигнут минимум. Проверь восстановление и рассмотри облегчённую неделю.':st.week1&&sessions.length>=6?'Если успеваешь восстановиться, можно перейти на полный объём в настройках.':''
+}
+// Count distinct training dates in this volume phase. Old imports lack plan metadata.
+function review(now=Date.now()){
+ const days=['A','B','C'], groups={A:[],B:[],C:[]},used=new Set()
+ const delta=ts=>(Date.parse(date(now))-Date.parse(date(ts)))/day
+ const phase=hist.filter(h=>h.plan===true&&days.includes(h.day)&&h.ts>(st.phaseStart||0)&&h.ts<=now)
+ const start=phase.at(-1)?.ts
+ for(const h of phase){
+  if(delta(h.ts)>=21||used.has(date(h.ts)))continue
+  if(h.items.length!==P[h.day][1].length||!h.items.every((it,i)=>{
+   const target=st.week1?2:P[h.day][1][i][1]
+   return it.count===target&&setsOf(it).length===target
+  }))continue
+  used.add(date(h.ts))
+  if(groups[h.day].length<2)groups[h.day].push(h)
+ }
+ const count=Object.values(groups).flat().length
+ const remaining=start==null?14:Math.max(0,14-delta(start))
+ const progress=days.map(k=>NM[k]+' '+groups[k].length+'/2').join(' · ')
+ const last=st.checks?.[0]
+ if(last&&last.ts>(st.phaseStart||0)&&delta(last.ts)<7&&last.volume===st.week1)
+  return {progress,msg:last.result+' До новой проверки '+(7-delta(last.ts))+' дн.'}
+ if(count<6||remaining)return {progress,msg:'Нужны по две полные тренировки А, Б и В за последние 21 день.'+(remaining?' До первой проверки минимум '+remaining+' дн.':'')}
+ const latest=days.map(k=>groups[k][0])
+ const missed=latest.flatMap(h=>h.items.filter(it=>setsOf(it).some(s=>s.r<it.lo)))
+ const drops=[]
+ let comparisons=0
+ for(const k of days){
+  const [a,b]=groups[k]
+  a.items.forEach((it,i)=>{
+   const prev=b.items[i],sets=setsOf(it),old=setsOf(prev)
+   if(it.id!==prev.id||!sets.every((s,j)=>s.w===old[j].w))return
+   comparisons++
+   if(sets.reduce((n,s,j)=>n+s.r-old[j].r,0)<=-2)drops.push(nameOf(it.id))
+  })
+ }
+ const issues=[]
+ if(!comparisons)issues.push('Нет сопоставимых упражнений при одинаковом весе')
+ if(missed.length)issues.push('Ниже диапазона — '+missed.map(it=>nameOf(it.id)).join(', '))
+ if(drops.length>=2)issues.push('Снижение повторов — '+drops.join(', '))
+ return {progress,ready:true,issues,msg:'Сравнено упражнений при том же весе — '+comparisons+'. '+(issues.join('. ')||'Проверь самочувствие перед следующим занятием.')}
+}
+function drawReview(){
+ const r=review()
+ $('status').textContent=r.progress
+ $('report').textContent=r.msg
+ $('check').hidden=!r.ready
+ $('advice').textContent=r.ready?'Пора проверить восстановление →':''
+ $('advice').hidden=!r.ready
+ $('previous').innerHTML=(st.checks||[]).slice(0,5).map(c=>'<p class="tip">'+date(c.ts)+' · '+esc(c.result)+'</p>').join('')
+}
+$('advice').onclick=()=>route(3)
+$('check').onclick=()=>{
+ const r=review()
+ if(!r.ready)return drawReview()
+ const dialog=$('editor')
+ const questions=['Успевал восстановиться к следующей тренировке?','Хватало сил до конца занятия с запасом '+(st.week1?'2':'1')+' повт. или больше?','Движения были без боли в суставах?']
+ dialog.innerHTML='<h2>За последнюю неделю</h2>'+questions.map((q,i)=>'<p>'+q+'</p><div class="btns"><button class="chip" data-answer="'+i+'" value="1">Да</button><button class="chip" data-answer="'+i+'" value="0">Нет</button></div>').join('')+'<p class="tip" id="decision"></p><button class="save" id="recordCheck" disabled>Сохранить оценку</button><button class="chip" id="later">Позже</button>'
+ const answers=[null,null,null]
+ let result
+ dialog.querySelectorAll('[data-answer]').forEach(btn=>btn.onclick=()=>{
+  answers[+btn.dataset.answer]=btn.value==='1'
+  for(const b of btn.parentElement.children)b.classList.toggle('on',b===btn)
+  if(answers.includes(null))return
+  const ok=answers.every(Boolean)&&!r.issues.length
+  result=!answers[2]?'Не повышай нагрузку. Прекрати болезненное движение и обсуди боль со специалистом.':ok?(st.week1?'Можно перейти на 45 подходов в настройках. Веса пока сохрани.':'Оставь 45 подходов. Дальше отслеживай прогресс по упражнениям.'):(st.week1?'Оставь 38 подходов ещё на неделю.':'Не добавляй подходы. При усталости рассмотри облегчённую неделю.')
+  $('decision').textContent=result
+  $('recordCheck').disabled=false
+ })
+ $('later').onclick=()=>dialog.close()
+ $('recordCheck').onclick=()=>{
+  ;(st.checks??=[]).unshift({ts:Date.now(),volume:st.week1,answers,result,issues:r.issues})
+  persist();dialog.close();drawReview()
+ }
+ dialog.showModal()
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)drawReview()})
+function archived(){
+ const rows=[]
+ for(const [k,d] of Object.entries(draft)){
+  if(!['A','B','C','G'].includes(k))continue
+  for(const [code,raw] of Object.entries(d)){
+   const id=code.slice(code.indexOf('_')+1)
+   const sets=Array.isArray(raw)?raw.map(r=>({w:st.w[id]??X[id]?.[1],r})):raw.rows||[]
+   const filled=sets.filter(s=>s?.r)
+   if(filled.length)rows.push(NM[k]+' · '+esc(nameOf(id))+' · '+line(filled))
+  }
+ }
+ $('archive').innerHTML=rows.length?'<details class="ex"><summary>Черновики прежнего плана</summary>'+rows.join('<br>')+'</details>':''
 }
 
 show(false)
