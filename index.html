@@ -120,6 +120,7 @@ dialog::backdrop{background:#000a}
 #editor .setline{grid-template-columns:24px 1fr 1fr}
 #editor p{margin:16px 0 5px}
 @media(max-width:370px){.ex{padding:12px}.wrap{padding-inline:10px}.rir button{flex-basis:37px}.m{font-size:10px}}
+body{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
 </style>
 </head>
 <body>
@@ -141,7 +142,7 @@ dialog::backdrop{background:#000a}
 <div class="btns"><button class="chip" id="bk">Сохранить копию</button><button class="chip" id="rs">Загрузить копию</button><button class="chip" id="csv">Скачать лог (CSV)</button></div>
 <p class="tip">CSV из старого дневника добавится к истории без изменения плана. Проверяй единицы веса перед сравнением.</p><button class="chip" id="addcsv">Добавить CSV</button><input type="file" id="log" accept=".csv,text/csv" hidden>
 <input type="file" id="imp" accept=".json,application/json" hidden>
-</details><p class="tip">PRIME · 5.1 · Данные на устройстве</p></section>
+</details><p class="tip">Листай влево и вправо для смены раздела. Дни тренировки выбирай кнопками А–Г.</p><p class="tip">PRIME · 5.2 · Данные на устройстве</p></section>
 </div>
 <div id="toast" role="status"></div>
 <script>
@@ -342,7 +343,7 @@ document.addEventListener('input',({target:t})=>{
 function show(progress){route(progress?1:0)}
 document.addEventListener('click',({target:t})=>{
  const {day,rir,i}=t.dataset
- if(day){cur=day;show(false)}
+ if(day){cur=day;render();scrollTo(0,0)}
  if(rir){const d=edit(entries()[i]);d.rir=d.rir===rir?'':rir;persist();render()}
  if(t.id==='more'){page+=30;render()}
  if(t.id==='weigh'){
@@ -488,11 +489,61 @@ $('log').onchange=async e=>{
  }catch{toast('Проверь формат CSV и значения')}
 }
 const screens=['work','progress','journal','settings']
+const positions=screens.map(()=>0)
+let active=-1,gesture=null
+function refreshProgress(){
+ const panel=$('progress')
+ const fields=[...panel.querySelectorAll('input')].map(input=>input.value)
+ const expanded=[...panel.querySelectorAll('details')].map(d=>d.open)
+ stats()
+ panel.querySelectorAll('input').forEach((input,i)=>{if(fields[i]!=null)input.value=fields[i]})
+ panel.querySelectorAll('details').forEach((d,i)=>{d.open=!!expanded[i]})
+}
 function route(n){
+ if(n<0||n>=screens.length)return
+ if(active>=0)positions[active]=scrollY
+ const previous=active
+ active=n
  screens.forEach((s,i)=>{$(s).hidden=n!==i;document.querySelectorAll('nav button')[i].classList.toggle('on',n===i)})
  $('rest').hidden=true
- render();scrollTo(0,0)
+ if(previous<0)render()
+ else if(n===1)refreshProgress()
+ scrollTo(0,previous===n?0:positions[n])
 }
+// Keep native vertical scrolling, edge gestures and form controls available.
+document.addEventListener('touchstart',e=>{
+ gesture=null
+ if(e.touches.length!==1||$('editor').open||!$('rest').hidden)return
+ if(e.target.closest('input,select,textarea,button,a,summary,header,nav,dialog,[contenteditable]'))return
+ const t=e.touches[0]
+ if(t.clientX<24||t.clientX>innerWidth-24)return
+ gesture={x:t.clientX,y:t.clientY,id:t.identifier,screen:active}
+},{passive:true})
+document.addEventListener('touchmove',e=>{
+ if(!gesture)return
+ const t=e.touches[0]
+ if(e.touches.length!==1||t.identifier!==gesture.id){gesture=null;return}
+ const dx=Math.abs(t.clientX-gesture.x),dy=Math.abs(t.clientY-gesture.y)
+ if(dy>10&&dy*1.35>=dx)gesture=null
+},{passive:true})
+document.addEventListener('touchcancel',()=>{gesture=null},{passive:true})
+document.addEventListener('touchend',e=>{
+ const g=gesture
+ gesture=null
+ if(!g||e.touches.length||active!==g.screen||$('editor').open||!$('rest').hidden)return
+ const t=e.changedTouches[0]
+ if(t.identifier!==g.id)return
+ const dx=t.clientX-g.x,dy=t.clientY-g.y
+ if(Math.abs(dx)<Math.max(55,Math.min(innerWidth*.16,90))||Math.abs(dx)<Math.abs(dy)*1.8)return
+ const direction=dx<0?1:-1
+ const next=active+direction
+ if(next<0||next>=screens.length)return
+ document.activeElement?.blur()
+ route(next)
+ const panel=$(screens[next])
+ if(panel.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  panel.animate([{translate:direction*26+'px 0',opacity:.65},{translate:'0 0',opacity:1}],{duration:165,easing:'ease-out'})
+},{passive:true})
 $('journalBtn').onclick=()=>route(2)
 $('settingsBtn').onclick=()=>route(3)
 let end=Number(L.get('primeRest')||0)

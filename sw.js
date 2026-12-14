@@ -1,10 +1,10 @@
-const cacheName='fullbody-v6'
+const cacheName='fullbody-v7'
 const shell=['./','index.html','manifest.json','icon.png']
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()))
 })
 self.addEventListener('activate',event=>{
- event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^fullbody-v[1-5]$/.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
+ event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^fullbody-v[1-6]$/.test(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 })
 self.addEventListener('fetch',event=>{
  const req=event.request
